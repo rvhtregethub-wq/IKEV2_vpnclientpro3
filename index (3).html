@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سرورهای IKEv2 موبایل | @vpnclientpro3</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #131b2e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #a855f7;
+            --accent-glow: rgba(168, 85, 247, 0.45);
+            --accent-blue: #38bdf8;
+            --success: #22c55e;
+            --border: #26334d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 20px 14px 40px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .spinner-wrapper {
+            position: relative;
+            width: 108px;
+            height: 108px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .spinning-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: var(--accent);
+            border-right-color: var(--accent-blue);
+            box-shadow: 0 0 18px var(--accent-glow);
+            animation: spin 2.8s linear infinite;
+        }
+
+        .spinner-core {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: radial-gradient(circle at top, #1e1b4b, #0f172a);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: #e9d5ff;
+            letter-spacing: 0.5px;
+        }
+
+        .spinner-core span {
+            font-size: 0.65rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .channel-link {
+            display: inline-block;
+            text-decoration: none;
+            color: #e9d5ff;
+            background: rgba(168, 85, 247, 0.14);
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            direction: ltr;
+            transition: background 0.2s ease;
+        }
+
+        .channel-link:hover {
+            background: rgba(168, 85, 247, 0.28);
+        }
+
+        .credentials-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 22px;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.12);
+        }
+
+        .credentials-title {
+            font-size: 0.98rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .update-badge {
+            font-size: 0.72rem;
+            background-color: rgba(56, 189, 248, 0.15);
+            color: var(--accent-blue);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-weight: normal;
+            white-space: nowrap;
+        }
+
+        .cred-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-color);
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+            gap: 10px;
+        }
+
+        .cred-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .cred-info {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .cred-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .cred-value {
+            font-family: monospace;
+            font-size: 1.05rem;
+            letter-spacing: 0.6px;
+            direction: ltr;
+            text-align: right;
+            color: #fff;
+            user-select: all;
+            word-break: break-all;
+        }
+
+        .section-title {
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .server-count {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .server-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            transition: border-color 0.2s ease;
+        }
+
+        .server-card:hover {
+            border-color: var(--accent);
+        }
+
+        .server-info {
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .server-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 3px;
+        }
+
+        .server-name {
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .operator-tag {
+            font-size: 0.68rem;
+            color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 1px 6px;
+            border-radius: 5px;
+        }
+
+        .server-address {
+            font-family: monospace;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            direction: ltr;
+            text-align: right;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            user-select: all;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, var(--accent), #7c3aed);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+        }
+
+        .guide-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 22px;
+            font-size: 0.85rem;
+        }
+
+        .guide-box h3 {
+            font-size: 0.95rem;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+        }
+
+        .guide-box ol {
+            padding-right: 18px;
+            color: var(--text-muted);
+        }
+
+        .guide-box li {
+            margin-bottom: 5px;
+        }
+
+        .guide-box strong {
+            color: var(--text-main);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background-color: var(--success);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            transition: all 0.25s ease;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="spinner-wrapper">
+                <div class="spinning-ring"></div>
+                <div class="spinner-core">
+                    IKEv2
+                    <span>MOBILE VPN</span>
+                </div>
+            </div>
+            <h1>سرورهای IKEv2 (داخلی گوشی)</h1>
+            <p>مناسب تنظیمات VPN پیش‌فرض اندروید و آیفون بدون نیاز به نصب برنامه</p>
+            <a class="channel-link" href="https://t.me/vpnclientpro3" target="_blank" rel="noopener">@vpnclientpro3</a>
+        </header>
+
+        <div class="credentials-box">
+            <div class="credentials-title">
+                <span>اطلاعات اتصال</span>
+                <span class="update-badge" id="lastUpdate">در حال دریافت...</span>
+            </div>
+
+            <div class="cred-item">
+                <div class="cred-info">
+                    <span class="cred-label">نام کاربری (Username)</span>
+                    <span class="cred-value" id="usernameVal">در حال دریافت...</span>
+                </div>
+                <button class="copy-btn" onclick="copyById('usernameVal', this)">کپی</button>
+            </div>
+
+            <div class="cred-item">
+                <div class="cred-info">
+                    <span class="cred-label">رمز عبور (Password)</span>
+                    <span class="cred-value" id="passwordVal">در حال دریافت...</span>
+                </div>
+                <button class="copy-btn" onclick="copyById('passwordVal', this)">کپی</button>
+            </div>
+        </div>
+
+        <h2 class="section-title">
+            <span>لیست سرورها</span>
+            <span class="server-count" id="serverCount"></span>
+        </h2>
+        <div id="serverList"></div>
+
+        <div class="guide-box">
+            <h3>راهنمای سریع تنظیم در گوشی (اندروید و آیفون)</h3>
+            <ol>
+                <li>وارد <strong>تنظیمات (Settings)</strong> گوشی و سپس بخش <strong>VPN</strong> شوید.</li>
+                <li>روی افزودن VPN جدید بزنید و نوع آن را <strong>IKEv2</strong> (یا <strong>IKEv2/IPSec MSCHAPv2</strong>) انتخاب کنید.</li>
+                <li>در قسمت <strong>Server</strong> و <strong>Remote ID</strong> آدرس سرور کپی‌شده را وارد کنید.</li>
+                <li>در قسمت <strong>Username</strong> و <strong>Password</strong> اطلاعات اتصال بالا را قرار دهید و ذخیره کنید.</li>
+            </ol>
+        </div>
+
+        <footer>
+            <p>در صورت تغییر رمز عبور یا سرورها، این صفحه به‌صورت خودکار آپدیت می‌شود.</p>
+            <div class="footer-links">
+                <a class="channel-link" href="https://t.me/vpnclientpro3" target="_blank" rel="noopener">@vpnclientpro3</a>
+                <a class="channel-link" href="https://t.me/vpnAndroid_2" target="_blank" rel="noopener">@vpnAndroid_2</a>
+            </div>
+        </footer>
+    </div>
+
+    <div id="toast">کپی شد!</div>
+
+    <script>
+        // لیست ۲۷ سرور ثابت (نیازی به ویرایش این فایل برای تغییر یوزر و پسورد نیست)
+        const SERVERS = [
+            { name: "🇦🇪 امارات", address: "89.31.120.144", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇨🇭 سوئیس", address: "37.120.137.106", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇹🇷 ترکیه", address: "89.36.137.18", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇨🇾 قبرس", address: "95.130.84.76", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇰🇷 کره جنوبی", address: "130.94.30.123", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇳🇿 نیوزیلند", address: "103.85.28.85", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇮🇱 اسرائیل", address: "5.188.227.90", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇹🇳 تونس", address: "102.204.205.201", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇭🇷 کرواسی", address: "168.197.96.52", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇺🇸 آمریکا ۱", address: "147.189.140.23", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇺🇿 ازبکستان", address: "38.60.208.243", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇺🇾 اروگوئه", address: "45.228.67.2", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇵🇾 پاراگوئه", address: "38.165.233.3", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇵🇷 پورتوریکو", address: "160.191.178.88", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇲🇾 مالزی", address: "111.90.159.45", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇵🇱 لهستان", address: "193.56.254.114", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇺🇸 آمریکا ۲", address: "37.19.220.129", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇩🇰 دانمارک", address: "148.113.8.40", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇫🇮 فنلاند", address: "82.115.220.47", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇫🇷 فرانسه", address: "188.241.83.86", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇷🇺 روسیه", address: "94.242.50.29", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇸🇬 سنگاپور", address: "89.38.225.2", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇲🇩 مولداوی", address: "178.17.174.36", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇮🇶 عراق", address: "154.93.37.218", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇴🇲 عمان", address: "154.205.147.239", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇸🇦 عربستان", address: "38.54.61.20", note: "همراه اول / ایرانسل / شاتل" },
+            { name: "🇸🇮 اسلوونی", address: "94.198.41.74", note: "همراه اول / ایرانسل / شاتل" }
+        ];
+
+        // دریافت خودکار یوزرنیم، پسورد و تاریخ از فایل جداگانه accounts.json
+        async function loadCredentials() {
+            const lastUpdateEl = document.getElementById('lastUpdate');
+            const usernameEl = document.getElementById('usernameVal');
+            const passwordEl = document.getElementById('passwordVal');
+
+            try {
+                // پارامتر ?t= باعث می‌شود مرورگر همیشه آخرین نسخه را بخواند و کش نکند
+                const res = await fetch('accounts.json?t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+
+                lastUpdateEl.textContent = 'آخرین آپدیت: ' + (data.lastUpdate || 'نامشخص');
+                usernameEl.textContent = data.username || '—';
+                passwordEl.textContent = data.password || '—';
+            } catch (err) {
+                lastUpdateEl.textContent = 'خطا در بارگذاری';
+                usernameEl.textContent = 'n696txbfjh';
+                passwordEl.textContent = 'n696txbfjh';
+                console.error('Error loading accounts.json:', err);
+            }
+        }
+
+        // ساخت کارت‌های سرور
+        function renderServers() {
+            document.getElementById('serverCount').textContent = SERVERS.length + ' سرور';
+            const serverListContainer = document.getElementById('serverList');
+            SERVERS.forEach((server, index) => {
+                const card = document.createElement('div');
+                card.className = 'server-card';
+                const addrId = `server-addr-${index}`;
+                const noteHtml = server.note ? `<span class="operator-tag">${server.note}</span>` : '';
+
+                card.innerHTML = `
+                    <div class="server-info">
+                        <div class="server-header">
+                            <span class="server-name">${server.name}</span>
+                            ${noteHtml}
+                        </div>
+                        <div class="server-address" id="${addrId}">${server.address}</div>
+                    </div>
+                    <button class="copy-btn" onclick="copyById('${addrId}', this)">کپی سرور</button>
+                `;
+                serverListContainer.appendChild(card);
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1800);
+        }
+
+        function markCopied(buttonElement) {
+            const originalText = buttonElement.textContent;
+            buttonElement.textContent = 'کپی شد!';
+            buttonElement.classList.add('copied');
+            showToast('در حافظه کپی شد');
+            setTimeout(() => {
+                buttonElement.textContent = originalText;
+                buttonElement.classList.remove('copied');
+            }, 1800);
+        }
+
+        function copyFallback(text, buttonElement) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                markCopied(buttonElement);
+            } catch (e) {
+                prompt('متن را به صورت دستی کپی کنید:', text);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyById(elementId, buttonElement) {
+            const text = document.getElementById(elementId).textContent.trim();
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => markCopied(buttonElement))
+                    .catch(() => copyFallback(text, buttonElement));
+            } else {
+                copyFallback(text, buttonElement);
+            }
+        }
+
+        renderServers();
+        loadCredentials();
+    </script>
+
+</body>
+</html>
