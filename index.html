@@ -14,6 +14,10 @@
             font-family: 'Vazirmatn', sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background: linear-gradient(135deg, #0b0e14 0%, #151b2b 100%);
             color: #fff;
@@ -21,7 +25,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 25px 15px;
+            padding: 25px 15px 50px;
         }
 
         /* هدر و آیدی چنل */
@@ -33,9 +37,63 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             text-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
-            margin-bottom: 25px;
+            margin-bottom: 18px;
             text-decoration: none;
             direction: ltr;
+        }
+
+        /* نوار دسترسی سریع به آموزش‌ها */
+        .guide-nav {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 24px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .guide-nav-title {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .guide-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .guide-link-btn {
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .guide-link-btn.android {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+        }
+
+        .guide-link-btn.iphone {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #fff;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.35);
+        }
+
+        .guide-link-btn:hover {
+            transform: translateY(-2px);
         }
 
         /* کانتینر لوگوهای چرخشی */
@@ -45,7 +103,7 @@
             align-items: center;
             gap: 35px;
             flex-wrap: wrap;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
         }
 
         .spinner-wrapper {
@@ -132,6 +190,7 @@
             color: #a5b4fc;
             margin-bottom: 12px;
             text-align: center;
+            font-weight: 700;
         }
 
         .cred-row {
@@ -173,6 +232,7 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
+            margin-bottom: 35px;
         }
 
         .server-card {
@@ -239,12 +299,123 @@
             color: #94a3b8;
             padding: 20px;
         }
+
+        /* بخش آموزش‌ها */
+        .tutorial-card {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            scroll-margin-top: 20px;
+        }
+
+        .tutorial-card.android-card {
+            border-right: 4px solid #10b981;
+        }
+
+        .tutorial-card.iphone-card {
+            border-right: 4px solid #3b82f6;
+        }
+
+        .tutorial-title {
+            font-size: 1.1rem;
+            font-weight: 900;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tutorial-card.android-card .tutorial-title {
+            color: #34d399;
+        }
+
+        .tutorial-card.iphone-card .tutorial-title {
+            color: #60a5fa;
+        }
+
+        .tutorial-steps {
+            list-style: none;
+            counter-reset: step-counter;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tutorial-steps li {
+            counter-increment: step-counter;
+            position: relative;
+            padding-right: 34px;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: #e2e8f0;
+        }
+
+        .tutorial-steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            right: 0;
+            top: 2px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #0b0e14;
+        }
+
+        .android-card .tutorial-steps li::before {
+            background: #34d399;
+        }
+
+        .iphone-card .tutorial-steps li::before {
+            background: #60a5fa;
+        }
+
+        .tutorial-steps code {
+            background: rgba(0, 0, 0, 0.45);
+            color: #38bdf8;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .back-top {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.82rem;
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .back-top:hover {
+            color: #00f2fe;
+        }
     </style>
 </head>
-<body>
+<body id="top">
 
     <!-- آیدی چنل بالای صفحه -->
     <a href="https://t.me/vpnclientpro3" target="_blank" class="channel-header">@vpnclientpro3</a>
+
+    <!-- نوار هدایت به آموزش‌ها -->
+    <div class="guide-nav">
+        <div class="guide-nav-title">مناسب برای VPN داخلی گوشی (بدون نیاز به برنامه)</div>
+        <div class="guide-links">
+            <a href="#android-guide" class="guide-link-btn android">🤖 آموزش اتصال اندروید</a>
+            <a href="#iphone-guide" class="guide-link-btn iphone">🍎 آموزش اتصال آیفون (iOS)</a>
+        </div>
+    </div>
 
     <!-- لوگوهای چرخشی -->
     <div class="logos-container">
@@ -280,6 +451,39 @@
     <div class="section-title" style="max-width: 600px; width: 100%;">لیست سرورهای فعال</div>
     <div class="servers-container" id="servers-list">
         <div class="loading">در حال دریافت لیست سرورها...</div>
+    </div>
+
+    <!-- آموزش اندروید -->
+    <div id="android-guide" class="tutorial-card android-card">
+        <div class="tutorial-title">🤖 آموزش اتصال IKEv2 در اندروید</div>
+        <ol class="tutorial-steps">
+            <li>وارد تنظیمات گوشی (<code>Settings</code>) شوید و به بخش اتصالات یا شبکه (<code>Connections / Network &amp; internet</code>) بروید.</li>
+            <li>گزینه <code>VPN</code> را انتخاب کرده و روی دکمه افزودن (<code>+</code> یا <code>Add VPN</code>) بزنید.</li>
+            <li>در قسمت <code>Name</code> یک نام دلخواه (مثلاً <code>@vpnclientpro3</code>) بنویسید.</li>
+            <li>در قسمت <code>Type</code> گزینه <code>IKEv2/IPSec MSCHAPv2</code> را انتخاب کنید.</li>
+            <li>در قسمت <code>Server address</code> یکی از آدرس سرورهای بالا را کپی و وارد کنید.</li>
+            <li>در قسمت <code>IPSec identifier</code> همان آدرس سرور یا نام دلخواه را وارد کنید.</li>
+            <li>یوزرنیم (<code>Username</code>) و پسورد (<code>Password</code>) را از کادر بالا کپی و در بخش مربوطه وارد کنید.</li>
+            <li>روی <code>Save</code> بزنید و سپس روی کانکشن ساخته‌شده کلیک کرده و <code>Connect</code> را بزنید.</li>
+        </ol>
+        <a href="#top" class="back-top">⬆️ بازگشت به بالای صفحه</a>
+    </div>
+
+    <!-- آموزش آیفون -->
+    <div id="iphone-guide" class="tutorial-card iphone-card">
+        <div class="tutorial-title">🍎 آموزش اتصال IKEv2 در آیفون (iOS)</div>
+        <ol class="tutorial-steps">
+            <li>وارد تنظیمات آیفون (<code>Settings</code>) شوید و به بخش <code>General</code> بروید.</li>
+            <li>گزینه <code>VPN &amp; Device Management</code> و سپس <code>VPN</code> را بزنید.</li>
+            <li>روی <code>Add VPN Configuration...</code> کلیک کنید.</li>
+            <li>در قسمت <code>Type</code> حتماً گزینه <code>IKEv2</code> را انتخاب کنید.</li>
+            <li>در قسمت <code>Description</code> یک نام دلخواه (مثلاً <code>@vpnclientpro3</code>) بنویسید.</li>
+            <li>در قسمت <code>Server</code> و <code>Remote ID</code> هر دو را برابر با آدرس سروری که از بالا کپی کردید قرار دهید.</li>
+            <li>در بخش <code>User Authentication</code> گزینه <code>Username</code> را انتخاب کنید.</li>
+            <li>یوزرنیم (<code>Username</code>) و پسورد (<code>Password</code>) را از کادر بالا کپی و وارد کنید.</li>
+            <li>در بالا سمت راست روی <code>Done</code> بزنید و دکمه اتصال VPN را روشن کنید.</li>
+        </ol>
+        <a href="#top" class="back-top">⬆️ بازگشت به بالای صفحه</a>
     </div>
 
     <script>
